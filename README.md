@@ -72,13 +72,3 @@ Open the workflow run in **Actions** and check its logs. A successful run should
 - Pushes branches with pruning and force, and pushes tags with force.
 - Serializes runs using a concurrency group so overlapping mirror jobs do not run at the same time.
 
-## Troubleshooting
-
-- **Authentication or permission error:** Check that the secret is named `GITLAB_TOKEN`, that its value is valid and unexpired, and that its scope and GitLab role allow pushing to the destination project.
-- **Repository not found:** Verify the GitLab namespace/project path in the remote URL and confirm that the token can access the project.
-- **Workflow does not start:** Confirm that the file is under `.github/workflows/`, Actions are enabled, and a branch or tag push occurred (or use the manual trigger).
-- **Changes are missing:** Check whether the push was to a branch/tag covered by the workflow and inspect the Actions run logs for the Git push step.
-
-## Security
-
-The GitLab token is available to the workflow as a secret. Only use this workflow in repositories where you trust the code and workflow changes, since anyone able to change and run workflow code may be able to expose credentials. Rotate or revoke the token in GitLab if it is accidentally disclosed.
